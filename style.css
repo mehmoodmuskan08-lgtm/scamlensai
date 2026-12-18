@@ -574,3 +574,36 @@ label {
 [data-baseweb="tag"] span {
     color: #000000 !important;
 }
+/* FIX: Make selected dropdown text clearly visible */
+.stSelectbox [data-baseweb="select"] {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+}
+
+.stSelectbox [data-baseweb="select"] * {
+    color: #111111 !important;
+}
+
+/* Dropdown options */
+div[data-baseweb="popover"] [role="listbox"] {
+    background-color: #ffffff !important;
+}
+
+div[data-baseweb="popover"] [role="option"] {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+}
+
+div[data-baseweb="popover"] [role="option"] * {
+    color: #111111 !important;
+}
+
+/* Selected and highlighted dropdown option */
+div[data-baseweb="popover"] [aria-selected="true"] {
+    background-color: #e6edf5 !important;
+    color: #111111 !important;
+}
+
+div[data-baseweb="popover"] [aria-selected="true"] * {
+    color: #111111 !important;
+}
