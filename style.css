@@ -78,11 +78,25 @@ h1, h2, h3, h4 {
     box-shadow: 0 10px 45px rgba(0, 0, 0, 0.25);
 }
 
+/* Custom shield logo */
+
 .shield-logo {
-    font-size: 65px;
-    margin-bottom: 8px;
-    filter: drop-shadow(0 0 15px rgba(0, 230, 181, 0.65));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
 }
+
+.custom-shield {
+    width: 75px;
+    height: 85px;
+    display: block;
+    filter: drop-shadow(
+        0 0 15px rgba(0, 230, 181, 0.55)
+    );
+}
+
+/* Brand name */
 
 .brand-name {
     font-size: clamp(32px, 5vw, 48px);
@@ -134,10 +148,19 @@ h1, h2, h3, h4 {
 }
 
 .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 23px;
     font-weight: 900;
     padding: 15px 5px 25px;
     color: var(--neon) !important;
+}
+
+.sidebar-brand .custom-shield {
+    width: 36px;
+    height: 42px;
+    flex-shrink: 0;
 }
 
 .sidebar-brand span {
@@ -273,6 +296,55 @@ label {
     border-color: var(--neon);
 }
 
+/* =====================================================
+   WHITE BOX TEXT VISIBILITY FIX
+   Protection Status, selectboxes and alerts
+   ===================================================== */
+
+/* Selectbox selected value */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] input {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] span {
+    color: #000000 !important;
+}
+
+/* Selectbox dropdown options */
+
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] * {
+    color: #000000 !important;
+}
+
+/* Selectbox dropdown text */
+
+[data-baseweb="menu"] *,
+[data-baseweb="list"] [role="option"] {
+    color: #000000 !important;
+}
+
+/* White alert boxes - Protection Status and other notices */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: #000000 !important;
+}
+
+/* Alert icons remain visible */
+
+[data-testid="stAlert"] svg {
+    color: inherit;
+}
+
 /* Buttons */
 
 .stButton > button,
@@ -297,64 +369,6 @@ label {
 .stFormSubmitButton > button:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(0, 230, 181, 0.35);
-}
-
-/* Risk card */
-
-.risk-card {
-    background: linear-gradient(
-        140deg,
-        #102A3B,
-        #0A1928
-    );
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 25px;
-    text-align: center;
-    margin: 15px 0 25px;
-}
-
-.risk-label {
-    color: var(--muted) !important;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.risk-number {
-    font-size: 65px;
-    font-weight: 900;
-    margin: 10px 0 0;
-}
-
-.risk-number span {
-    font-size: 20px;
-    color: var(--muted) !important;
-}
-
-.risk-level {
-    font-size: 17px;
-    font-weight: 800;
-}
-
-.risk-track {
-    background: #263B4A;
-    height: 9px;
-    border-radius: 20px;
-    margin: 22px auto 12px;
-    max-width: 450px;
-    overflow: hidden;
-}
-
-.risk-fill {
-    height: 100%;
-    border-radius: 20px;
-    transition: width 0.4s ease;
-}
-
-.risk-note {
-    color: var(--muted) !important;
-    font-size: 11px;
 }
 
 /* Findings */
@@ -464,10 +478,13 @@ label {
     color: var(--muted) !important;
 }
 
-/* Alerts */
+.about-logo {
+    margin-bottom: 12px;
+}
 
-[data-testid="stAlert"] {
-    border-radius: 12px;
+.about-logo .custom-shield {
+    width: 65px;
+    height: 75px;
 }
 
 /* Footer */
@@ -477,6 +494,17 @@ label {
     padding: 25px 10px;
     margin-top: 45px;
     border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.footer-logo .custom-shield {
+    width: 40px;
+    height: 48px;
 }
 
 .footer span {
@@ -517,8 +545,9 @@ label {
         border-radius: 17px;
     }
 
-    .shield-logo {
-        font-size: 48px;
+    .custom-shield {
+        width: 58px;
+        height: 68px;
     }
 
     .brand-name {
@@ -532,10 +561,6 @@ label {
     .feature-card {
         min-height: 125px;
         padding: 15px;
-    }
-
-    .risk-number {
-        font-size: 52px;
     }
 
     .first-aid-title {
@@ -567,10 +592,6 @@ label {
 
     .feature-description {
         font-size: 11px;
-    }
-
-    .risk-card {
-        padding: 18px 10px;
     }
 
     .action-step {
