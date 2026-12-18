@@ -22,16 +22,108 @@ st.set_page_config(
 )
 
 # ============================================================
-# LOAD CSS
+# LOAD CSS AND DROPDOWN FIX
 # ============================================================
 
 def load_css():
     try:
         with open("style.css", "r", encoding="utf-8") as file:
             css = file.read()
-        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+        dropdown_fix = """
+        /* =========================================
+           SCAMLENS AI DROPDOWN VISIBILITY FIX
+           ========================================= */
+
+        /* Selectbox selected value */
+        [data-testid="stSelectbox"] [data-baseweb="select"] {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
+
+        [data-testid="stSelectbox"] [data-baseweb="select"] * {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            opacity: 1 !important;
+        }
+
+        /* Selectbox placeholder */
+        [data-testid="stSelectbox"] [data-baseweb="select"] input {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
+
+        /* Dropdown popup */
+        [data-baseweb="popover"],
+        [data-baseweb="popover"] > div,
+        [data-baseweb="popover"] ul,
+        [data-baseweb="menu"],
+        [role="listbox"] {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        /* Dropdown options */
+        [data-baseweb="popover"] [role="option"],
+        [data-baseweb="menu"] [role="option"],
+        [role="listbox"] [role="option"] {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            opacity: 1 !important;
+            font-weight: 600 !important;
+        }
+
+        /* Text inside dropdown options */
+        [data-baseweb="popover"] [role="option"] *,
+        [data-baseweb="menu"] [role="option"] *,
+        [role="listbox"] [role="option"] * {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            opacity: 1 !important;
+        }
+
+        /* Hovered options */
+        [data-baseweb="popover"] [role="option"]:hover,
+        [data-baseweb="menu"] [role="option"]:hover,
+        [role="listbox"] [role="option"]:hover {
+            background-color: #D9F2EC !important;
+            color: #000000 !important;
+        }
+
+        /* Selected options */
+        [data-baseweb="popover"] [aria-selected="true"],
+        [data-baseweb="menu"] [aria-selected="true"],
+        [role="listbox"] [aria-selected="true"] {
+            background-color: #D9F2EC !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
+
+        [data-baseweb="popover"] [aria-selected="true"] *,
+        [data-baseweb="menu"] [aria-selected="true"] * {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+        }
+
+        /* Dropdown option focus */
+        [data-baseweb="popover"] [role="option"]:focus,
+        [data-baseweb="menu"] [role="option"]:focus {
+            background-color: #D9F2EC !important;
+            color: #000000 !important;
+        }
+        """
+
+        st.markdown(
+            f"<style>{css}\n{dropdown_fix}</style>",
+            unsafe_allow_html=True
+        )
+
     except FileNotFoundError:
-        st.warning("style.css was not found. Please add it to your project.")
+        st.warning(
+            "style.css was not found. Please add it to your project."
+        )
 
 
 load_css()
@@ -84,9 +176,15 @@ def get_api_key():
 
 def get_groq_client():
     api_key = get_api_key()
+
     if not api_key:
         return None
-    return Groq(api_key=api_key, timeout=60.0, max_retries=2)
+
+    return Groq(
+        api_key=api_key,
+        timeout=60.0,
+        max_retries=2
+    )
 
 
 # ============================================================
@@ -138,6 +236,7 @@ def extract_urls(text):
 
     for url in matches:
         url = url.rstrip(".,;:!?)]}")
+
         if url and url not in cleaned:
             cleaned.append(url)
 
@@ -146,6 +245,7 @@ def extract_urls(text):
 
 def inspect_url(raw_url):
     """Perform local URL checks. Never make a network request."""
+
     result = {
         "url": raw_url,
         "risk": [],
@@ -163,7 +263,9 @@ def inspect_url(raw_url):
         hostname = parsed.hostname
 
         if not hostname:
-            result["risk"].append("Invalid or unrecognized URL.")
+            result["risk"].append(
+                "Invalid or unrecognized URL."
+            )
             result["score"] += 25
             return result
 
@@ -182,10 +284,12 @@ def inspect_url(raw_url):
 
         try:
             ipaddress.ip_address(hostname)
+
             result["risk"].append(
                 "Uses an IP address instead of a normal domain."
             )
             result["score"] += 35
+
         except ValueError:
             pass
 
@@ -202,23 +306,34 @@ def inspect_url(raw_url):
             result["score"] += 30
 
         if hostname.count("-") >= 3:
-            result["risk"].append("Domain contains multiple hyphens.")
+            result["risk"].append(
+                "Domain contains multiple hyphens."
+            )
             result["score"] += 10
 
         if len(hostname) > 50:
-            result["risk"].append("Unusually long domain name.")
+            result["risk"].append(
+                "Unusually long domain name."
+            )
             result["score"] += 10
 
-        if any(hostname.endswith(tld) for tld in SUSPICIOUS_TLDS):
+        if any(
+            hostname.endswith(tld)
+            for tld in SUSPICIOUS_TLDS
+        ):
             result["risk"].append(
                 "Uses a domain extension sometimes abused in scams."
             )
             result["score"] += 15
 
         for brand in BRAND_NAMES:
-            if brand in hostname and not hostname.endswith(f"{brand}.com"):
+            if (
+                brand in hostname
+                and not hostname.endswith(f"{brand}.com")
+            ):
                 result["risk"].append(
-                    f"Contains the brand name '{brand}' in a potentially deceptive domain."
+                    f"Contains the brand name '{brand}' "
+                    "in a potentially deceptive domain."
                 )
                 result["score"] += 20
                 break
@@ -229,15 +344,19 @@ def inspect_url(raw_url):
             )
 
     except Exception:
-        result["risk"].append("Unable to parse this URL.")
+        result["risk"].append(
+            "Unable to parse this URL."
+        )
         result["score"] += 25
 
     result["score"] = min(result["score"], 100)
+
     return result
 
 
 def local_analysis(text, category):
     """Basic rule-based detection before AI analysis."""
+
     lower_text = text.lower()
     score = 0
     findings = []
@@ -245,7 +364,9 @@ def local_analysis(text, category):
     for word in SUSPICIOUS_WORDS:
         if word in lower_text:
             score += 10
-            findings.append(f"Suspicious language: '{word}'")
+            findings.append(
+                f"Suspicious language: '{word}'"
+            )
 
     for phrase in SENSITIVE_REQUESTS:
         if phrase in lower_text:
@@ -260,11 +381,14 @@ def local_analysis(text, category):
     for url in urls:
         details = inspect_url(url)
         url_results.append(details)
+
         score += min(details["score"] * 0.4, 20)
 
         for risk in details["risk"]:
             if "No obvious" not in risk:
-                findings.append(f"URL warning: {risk}")
+                findings.append(
+                    f"URL warning: {risk}"
+                )
 
     if not findings:
         findings.append(
@@ -344,7 +468,13 @@ Use simple English. Be accurate, cautious and beginner-friendly.
 """
 
 
-def ai_analysis(text, category, clicked, extra_details, local_result):
+def ai_analysis(
+    text,
+    category,
+    clicked,
+    extra_details,
+    local_result
+):
     client = get_groq_client()
 
     if client is None:
@@ -394,8 +524,14 @@ Prioritize immediate protection and legitimate recovery channels.
     response = client.chat.completions.create(
         model=MODEL_NAME,
         messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+            },
+            {
+                "role": "user",
+                "content": prompt
+            },
         ],
         reasoning_effort="medium",
     )
@@ -437,7 +573,10 @@ def show_metric_cards():
         ("03", "Fake Emails", "Phishing detection", "📧"),
     ]
 
-    for col, (number, title, description, emoji) in zip(columns, cards):
+    for col, (number, title, description, emoji) in zip(
+        columns,
+        cards
+    ):
         with col:
             st.markdown(
                 f"""
@@ -461,6 +600,7 @@ def show_metric_cards():
 # ============================================================
 
 with st.sidebar:
+
     st.markdown(
         f"""
         <div class="sidebar-brand">
@@ -508,15 +648,18 @@ with st.sidebar:
 
 show_header()
 
+
 # ------------------------------------------------------------
 # THREAT SCANNER
 # ------------------------------------------------------------
 
 if page == "Threat Scanner":
+
     show_metric_cards()
 
     st.markdown(
-        '<div class="section-heading">Analyze Suspicious Content</div>',
+        '<div class="section-heading">'
+        'Analyze Suspicious Content</div>',
         unsafe_allow_html=True,
     )
 
@@ -528,6 +671,7 @@ if page == "Threat Scanner":
     )
 
     with st.form("scanner_form"):
+
         category = st.selectbox(
             "What would you like to analyze?",
             [
@@ -548,7 +692,9 @@ if page == "Threat Scanner":
             ),
         )
 
-        st.markdown("### Have you already clicked the link?")
+        st.markdown(
+            "### Have you already clicked the link?"
+        )
 
         clicked = st.checkbox(
             "Yes, I have already clicked the suspicious link."
@@ -569,15 +715,26 @@ if page == "Threat Scanner":
         )
 
     if analyze_button:
+
         if not submitted_text.strip():
-            st.warning("Please enter a link, email or message first.")
+
+            st.warning(
+                "Please enter a link, email or message first."
+            )
+
         else:
+
             with st.spinner(
                 "Scanning content and analyzing security indicators..."
             ):
-                local_result = local_analysis(submitted_text, category)
+
+                local_result = local_analysis(
+                    submitted_text,
+                    category
+                )
 
                 try:
+
                     ai_report = ai_analysis(
                         submitted_text,
                         category,
@@ -591,12 +748,16 @@ if page == "Threat Scanner":
                     st.session_state["last_clicked"] = clicked
 
                 except Exception as error:
+
                     st.error(
                         "AI analysis could not be completed. "
                         "Check your Groq API key, model availability "
                         "and internet connection."
                     )
-                    st.caption(f"Technical details: {error}")
+
+                    st.caption(
+                        f"Technical details: {error}"
+                    )
 
                     st.session_state["last_result"] = local_result
                     st.session_state["last_report"] = None
@@ -604,40 +765,61 @@ if page == "Threat Scanner":
     # DISPLAY ANALYSIS RESULTS
 
     if "last_result" in st.session_state:
+
         result = st.session_state["last_result"]
 
         st.markdown("---")
 
         st.markdown(
-            '<div class="section-heading">Security Analysis Results</div>',
+            '<div class="section-heading">'
+            'Security Analysis Results</div>',
             unsafe_allow_html=True,
         )
 
         # Local numerical risk indicator intentionally removed.
 
-        st.markdown("### 🔍 Local Detection Findings")
+        st.markdown(
+            "### 🔍 Local Detection Findings"
+        )
 
         for finding in result["findings"]:
+
             st.markdown(
-                f'<div class="finding-item">• {html.escape(finding)}</div>',
+                f'<div class="finding-item">'
+                f'• {html.escape(finding)}</div>',
                 unsafe_allow_html=True,
             )
 
         if result["urls"]:
+
             st.markdown("### 🔗 Extracted Links")
 
             for item in result["urls"]:
+
                 with st.expander(item["url"]):
-                    st.write("Domain:", item["domain"])
+
+                    st.write(
+                        "Domain:",
+                        item["domain"]
+                    )
 
                     for warning in item["risk"]:
                         st.write("•", warning)
 
         if st.session_state.get("last_report"):
+
             st.markdown("---")
-            st.markdown("### 🤖 GPT-OSS 120B AI Report")
-            st.markdown(st.session_state["last_report"])
+
+            st.markdown(
+                "### 🤖 GPT-OSS 120B AI Report"
+            )
+
+            st.markdown(
+                st.session_state["last_report"]
+            )
+
         else:
+
             st.info(
                 "The preliminary local security analysis is available. "
                 "Connect your Groq API key to enable AI analysis."
@@ -654,8 +836,10 @@ if page == "Threat Scanner":
 # ------------------------------------------------------------
 
 elif page == "Cyber First Aid":
+
     st.markdown(
-        '<div class="section-heading">Cyber First Aid Center</div>',
+        '<div class="section-heading">'
+        'Cyber First Aid Center</div>',
         unsafe_allow_html=True,
     )
 
@@ -692,6 +876,7 @@ elif page == "Cyber First Aid":
     )
 
     FIRST_AID = {
+
         "I only clicked / opened the link": [
             "Close the suspicious webpage. Do not interact with it further.",
             "Do not enter passwords, OTPs or personal details.",
@@ -758,7 +943,11 @@ elif page == "Cyber First Aid":
 
     st.markdown("### Your recovery action plan")
 
-    for index, step in enumerate(FIRST_AID[incident], start=1):
+    for index, step in enumerate(
+        FIRST_AID[incident],
+        start=1
+    ):
+
         st.markdown(
             f"""
             <div class="action-step">
@@ -775,7 +964,11 @@ elif page == "Cyber First Aid":
         "cybersecurity professional."
     )
 
-    if st.button("Analyze my incident with AI", use_container_width=True):
+    if st.button(
+        "Analyze my incident with AI",
+        use_container_width=True
+    ):
+
         incident_prompt = (
             f"My cybersecurity incident: {incident}. "
             "Give me a personalized recovery plan, explain the risks, "
@@ -784,23 +977,42 @@ elif page == "Cyber First Aid":
         )
 
         if not get_api_key():
-            st.error("Configure your Groq API key to use AI assistance.")
+
+            st.error(
+                "Configure your Groq API key to use AI assistance."
+            )
+
         else:
+
             try:
-                with st.spinner("Preparing your recovery guidance..."):
+
+                with st.spinner(
+                    "Preparing your recovery guidance..."
+                ):
+
                     report = ai_analysis(
                         incident_prompt,
                         "Cybersecurity Incident",
                         True,
                         incident,
-                        {"score": 0, "level": "Unknown", "findings": []},
+                        {
+                            "score": 0,
+                            "level": "Unknown",
+                            "findings": []
+                        },
                     )
 
-                st.markdown("### 🤖 AI Recovery Guidance")
+                st.markdown(
+                    "### 🤖 AI Recovery Guidance"
+                )
+
                 st.markdown(report)
 
             except Exception as error:
-                st.error(f"Could not generate recovery advice: {error}")
+
+                st.error(
+                    f"Could not generate recovery advice: {error}"
+                )
 
 
 # ------------------------------------------------------------
@@ -808,12 +1020,15 @@ elif page == "Cyber First Aid":
 # ------------------------------------------------------------
 
 elif page == "Security Guide":
+
     st.markdown(
-        '<div class="section-heading">Digital Safety Guide</div>',
+        '<div class="section-heading">'
+        'Digital Safety Guide</div>',
         unsafe_allow_html=True,
     )
 
     guides = {
+
         "How to recognize fake links": [
             "Check the actual domain, not just the displayed brand name.",
             "Be careful with shortened links.",
@@ -848,7 +1063,9 @@ elif page == "Security Guide":
     }
 
     for title, points in guides.items():
+
         with st.expander(title):
+
             for point in points:
                 st.markdown(f"- {point}")
 
@@ -858,8 +1075,10 @@ elif page == "Security Guide":
 # ------------------------------------------------------------
 
 elif page == "About ScamLens":
+
     st.markdown(
-        '<div class="section-heading">About ScamLens AI</div>',
+        '<div class="section-heading">'
+        'About ScamLens AI</div>',
         unsafe_allow_html=True,
     )
 
@@ -894,6 +1113,10 @@ elif page == "About ScamLens":
         unsafe_allow_html=True,
     )
 
+
+# ============================================================
+# FOOTER
+# ============================================================
 
 st.markdown(
     f"""
