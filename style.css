@@ -11,7 +11,9 @@
     --danger: #FF4568;
 }
 
-/* Main background */
+/* ============================================================
+   MAIN BACKGROUND
+============================================================ */
 
 .stApp {
     background:
@@ -35,12 +37,12 @@
     padding-bottom: 3rem;
 }
 
-html, body, [class*="css"] {
-    color: var(--white);
-}
+/* Avoid global span/div color inheritance.
+   It can interfere with Streamlit widget text. */
 
-p, li, label, span, div {
-    color: inherit;
+html,
+body {
+    color: var(--white);
 }
 
 h1, h2, h3, h4 {
@@ -48,7 +50,9 @@ h1, h2, h3, h4 {
     font-weight: 700;
 }
 
-/* Hero section */
+/* ============================================================
+   HERO SECTION
+============================================================ */
 
 .hero {
     text-align: center;
@@ -111,7 +115,9 @@ h1, h2, h3, h4 {
     background: rgba(0, 230, 181, 0.08);
 }
 
-/* Sidebar */
+/* ============================================================
+   SIDEBAR
+============================================================ */
 
 [data-testid="stSidebar"] {
     background: linear-gradient(
@@ -147,7 +153,9 @@ h1, h2, h3, h4 {
     margin-top: 20px;
 }
 
-/* Feature cards */
+/* ============================================================
+   FEATURE CARDS
+============================================================ */
 
 .feature-card {
     background: linear-gradient(
@@ -195,7 +203,9 @@ h1, h2, h3, h4 {
     margin-top: 5px;
 }
 
-/* Section headings */
+/* ============================================================
+   SECTION HEADINGS
+============================================================ */
 
 .section-heading {
     color: var(--neon) !important;
@@ -210,22 +220,16 @@ h1, h2, h3, h4 {
     margin-bottom: 18px;
 }
 
-/* Input containers */
-
-[data-testid="stTextArea"],
-[data-testid="stSelectbox"] {
-    color: var(--white);
-}
-
-textarea, input {
-    color: var(--white) !important;
-}
+/* ============================================================
+   TEXT AREA
+============================================================ */
 
 [data-testid="stTextArea"] textarea {
     background-color: #091B2A !important;
     border: 1px solid var(--border) !important;
     border-radius: 12px !important;
     color: var(--white) !important;
+    -webkit-text-fill-color: var(--white) !important;
     caret-color: var(--neon);
 }
 
@@ -236,10 +240,104 @@ textarea, input {
 
 [data-testid="stTextArea"] textarea::placeholder {
     color: #8CA6BA !important;
+    -webkit-text-fill-color: #8CA6BA !important;
     opacity: 1;
 }
 
-/* Labels */
+/* ============================================================
+   SELECTBOX - SELECTED VALUE TEXT COLOR FIX
+============================================================ */
+
+/* White background for the closed selectbox */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+}
+
+/* Selected value text: BLACK */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="SingleValue"],
+[data-testid="stSelectbox"] [data-baseweb="select"] div[aria-selected="true"] {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Apply black text to nested selected-value elements */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"] *,
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="SingleValue"] * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Fallback for BaseWeb's select control */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Input text inside selectbox */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] input {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    caret-color: #000000 !important;
+}
+
+/* Placeholder text */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="placeholder"] {
+    color: #555555 !important;
+    -webkit-text-fill-color: #555555 !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown arrow */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] svg {
+    fill: #000000 !important;
+    color: #000000 !important;
+}
+
+/* Dropdown menu background */
+
+[data-baseweb="popover"] [role="listbox"] {
+    background-color: #FFFFFF !important;
+}
+
+/* Dropdown options text */
+
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] *,
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] li * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Hovered dropdown option */
+
+[data-baseweb="popover"] [role="option"]:hover {
+    background-color: #E5F5F2 !important;
+}
+
+/* Selected dropdown option */
+
+[data-baseweb="popover"] [aria-selected="true"],
+[data-baseweb="popover"] [aria-selected="true"] * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background-color: #DDF7F0 !important;
+}
+
+/* ============================================================
+   WIDGET LABELS
+============================================================ */
 
 [data-testid="stWidgetLabel"] p,
 [data-testid="stWidgetLabel"] label,
@@ -248,7 +346,9 @@ label {
     font-weight: 600;
 }
 
-/* Checkbox */
+/* ============================================================
+   CHECKBOX
+============================================================ */
 
 [data-testid="stCheckbox"] label {
     color: var(--white) !important;
@@ -258,7 +358,9 @@ label {
     border-color: var(--neon);
 }
 
-/* Buttons */
+/* ============================================================
+   BUTTONS
+============================================================ */
 
 .stButton > button,
 .stFormSubmitButton > button {
@@ -283,7 +385,9 @@ label {
     box-shadow: 0 8px 25px rgba(0, 230, 181, 0.35);
 }
 
-/* Findings */
+/* ============================================================
+   FINDINGS
+============================================================ */
 
 .finding-item {
     background: rgba(0, 230, 181, 0.045);
@@ -295,7 +399,9 @@ label {
     font-size: 14px;
 }
 
-/* Expanders */
+/* ============================================================
+   EXPANDERS
+============================================================ */
 
 [data-testid="stExpander"] {
     background: #0B1D2D;
@@ -308,7 +414,9 @@ label {
     color: var(--white) !important;
 }
 
-/* First aid */
+/* ============================================================
+   FIRST AID
+============================================================ */
 
 .first-aid-banner {
     background: linear-gradient(
@@ -365,7 +473,9 @@ label {
     font-weight: 800;
 }
 
-/* About */
+/* ============================================================
+   ABOUT
+============================================================ */
 
 .about-card {
     background: linear-gradient(
@@ -390,7 +500,9 @@ label {
     color: var(--muted) !important;
 }
 
-/* Alerts */
+/* ============================================================
+   ALERTS
+============================================================ */
 
 [data-testid="stAlert"] {
     border-radius: 12px;
@@ -413,7 +525,9 @@ label {
     -webkit-text-fill-color: #000000 !important;
 }
 
-/* Multiselect tags */
+/* ============================================================
+   MULTISELECT TAGS
+============================================================ */
 
 [data-baseweb="tag"] {
     background-color: #E5F5F2 !important;
@@ -424,7 +538,9 @@ label {
     -webkit-text-fill-color: #000000 !important;
 }
 
-/* AI generated markdown */
+/* ============================================================
+   AI GENERATED MARKDOWN
+============================================================ */
 
 [data-testid="stMarkdownContainer"] p,
 [data-testid="stMarkdownContainer"] li {
@@ -437,9 +553,12 @@ label {
     color: var(--neon) !important;
 }
 
-/* Responsive layout */
+/* ============================================================
+   RESPONSIVE LAYOUT
+============================================================ */
 
 @media screen and (max-width: 768px) {
+
     .block-container {
         padding: 1rem 1rem 2rem;
     }
@@ -476,6 +595,7 @@ label {
 }
 
 @media screen and (max-width: 480px) {
+
     .brand-name {
         font-size: 29px;
     }
