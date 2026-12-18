@@ -49,6 +49,10 @@ html, body, [class*="css"] {
     color: var(--white);
 }
 
+p, li, label, span, div {
+    color: inherit;
+}
+
 h1, h2, h3, h4 {
     color: var(--white) !important;
     font-weight: 700;
@@ -58,9 +62,8 @@ h1, h2, h3, h4 {
 
 .hero {
     text-align: center;
-    padding: 25px 15px 40px;
+    padding: 35px 15px 40px;
     margin-bottom: 25px;
-
     border-radius: 25px;
 
     background:
@@ -72,36 +75,14 @@ h1, h2, h3, h4 {
         );
 
     border: 1px solid rgba(0, 230, 181, 0.25);
-
-    box-shadow:
-        0 10px 45px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.25);
 }
 
-/* Original shield logo */
-
-[data-testid="stImage"] {
-    display: flex;
-    justify-content: center;
-    margin: 0 auto 5px;
-}
-
-[data-testid="stImage"] img {
-    object-fit: contain;
-    max-height: 210px;
-
-    filter:
-        drop-shadow(
-            0 0 13px rgba(0, 230, 181, 0.35)
-        );
-}
-
-.logo-fallback {
+.shield-logo {
     font-size: 65px;
-    text-align: center;
-    color: var(--neon);
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 15px rgba(0, 230, 181, 0.65));
 }
-
-/* Branding */
 
 .brand-name {
     font-size: clamp(32px, 5vw, 48px);
@@ -112,9 +93,7 @@ h1, h2, h3, h4 {
 
 .brand-name span {
     color: var(--neon);
-
-    text-shadow:
-        0 0 18px rgba(0, 230, 181, 0.55);
+    text-shadow: 0 0 18px rgba(0, 230, 181, 0.55);
 }
 
 .tagline {
@@ -134,28 +113,23 @@ h1, h2, h3, h4 {
     display: inline-block;
     margin-top: 20px;
     padding: 8px 17px;
-
     border: 1px solid var(--neon);
     border-radius: 30px;
-
     color: var(--neon) !important;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
-
     background: rgba(0, 230, 181, 0.08);
 }
 
 /* Sidebar */
 
 [data-testid="stSidebar"] {
-    background:
-        linear-gradient(
-            180deg,
-            #091827,
-            #071321
-        );
-
+    background: linear-gradient(
+        180deg,
+        #091827,
+        #071321
+    );
     border-right: 1px solid var(--border);
 }
 
@@ -172,35 +146,28 @@ h1, h2, h3, h4 {
 
 .sidebar-note {
     color: var(--muted) !important;
-
     background: rgba(0, 230, 181, 0.06);
-
     border: 1px solid var(--border);
     border-radius: 12px;
-
     padding: 14px;
     font-size: 13px;
     line-height: 1.8;
-
     margin-top: 20px;
 }
 
 /* Feature cards */
 
 .feature-card {
-    background:
-        linear-gradient(
-            145deg,
-            #102638,
-            #0A1A29
-        );
+    background: linear-gradient(
+        145deg,
+        #102638,
+        #0A1A29
+    );
 
     border: 1px solid var(--border);
     border-radius: 17px;
-
     padding: 20px;
     min-height: 145px;
-
     transition: 0.25s ease;
     margin-bottom: 15px;
 }
@@ -208,16 +175,13 @@ h1, h2, h3, h4 {
 .feature-card:hover {
     border-color: var(--neon);
     transform: translateY(-4px);
-
-    box-shadow:
-        0 8px 25px rgba(0, 230, 181, 0.12);
+    box-shadow: 0 8px 25px rgba(0, 230, 181, 0.12);
 }
 
 .feature-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     color: var(--neon) !important;
     font-size: 12px;
     font-weight: 800;
@@ -244,10 +208,8 @@ h1, h2, h3, h4 {
 
 .section-heading {
     color: var(--neon) !important;
-
     font-size: clamp(21px, 3vw, 28px);
     font-weight: 800;
-
     margin: 28px 0 8px;
 }
 
@@ -257,23 +219,34 @@ h1, h2, h3, h4 {
     margin-bottom: 18px;
 }
 
-/* Dark text areas */
+/* Input containers */
+
+[data-testid="stTextArea"],
+[data-testid="stSelectbox"] {
+    color: var(--white);
+}
+
+textarea, input {
+    color: var(--white) !important;
+}
+
+[data-baseweb="select"] > div {
+    background-color: #102638 !important;
+    border-color: var(--border) !important;
+    color: var(--white) !important;
+}
 
 [data-testid="stTextArea"] textarea {
     background-color: #091B2A !important;
-
     border: 1px solid var(--border) !important;
     border-radius: 12px !important;
-
     color: var(--white) !important;
     caret-color: var(--neon);
 }
 
 [data-testid="stTextArea"] textarea:focus {
     border-color: var(--neon) !important;
-
-    box-shadow:
-        0 0 0 2px rgba(0, 230, 181, 0.12);
+    box-shadow: 0 0 0 2px rgba(0, 230, 181, 0.12);
 }
 
 [data-testid="stTextArea"] textarea::placeholder {
@@ -290,48 +263,6 @@ label {
     font-weight: 600;
 }
 
-/* =====================================================
-   LIGHT BOXES: BLACK TEXT
-   Select boxes, dropdowns and protection status alerts
-   ===================================================== */
-
-/* Select box background */
-
-[data-baseweb="select"] > div {
-    background-color: #F4FAFF !important;
-    border-color: var(--border) !important;
-    color: #07131F !important;
-}
-
-/* Selected values */
-
-[data-baseweb="select"] span,
-[data-baseweb="select"] div {
-    color: #07131F !important;
-}
-
-/* Dropdown options */
-
-[data-baseweb="popover"],
-[data-baseweb="popover"] *,
-[role="listbox"],
-[role="listbox"] *,
-[role="option"] {
-    color: #07131F !important;
-}
-
-/* Protection Status alert boxes */
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-[data-testid="stAlert"] *,
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span {
-    color: #07131F !important;
-}
-
 /* Checkbox */
 
 [data-testid="stCheckbox"] label {
@@ -346,51 +277,122 @@ label {
 
 .stButton > button,
 .stFormSubmitButton > button {
-    background:
-        linear-gradient(
-            110deg,
-            #00CFA5,
-            #00BFFF,
-            #7357F6
-        ) !important;
+    background: linear-gradient(
+        110deg,
+        #00CFA5,
+        #00BFFF,
+        #7357F6
+    ) !important;
 
     color: #03121E !important;
-
     border: none !important;
     border-radius: 12px !important;
-
     font-weight: 850 !important;
     padding: 12px 20px !important;
-
     transition: 0.25s ease;
-
-    box-shadow:
-        0 5px 18px rgba(0, 230, 181, 0.18);
+    box-shadow: 0 5px 18px rgba(0, 230, 181, 0.18);
 }
 
 .stButton > button:hover,
 .stFormSubmitButton > button:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 25px rgba(0, 230, 181, 0.35);
+    box-shadow: 0 8px 25px rgba(0, 230, 181, 0.35);
 }
 
-/* First Aid */
+/* Risk card */
+
+.risk-card {
+    background: linear-gradient(
+        140deg,
+        #102A3B,
+        #0A1928
+    );
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+.risk-label {
+    color: var(--muted) !important;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.risk-number {
+    font-size: 65px;
+    font-weight: 900;
+    margin: 10px 0 0;
+}
+
+.risk-number span {
+    font-size: 20px;
+    color: var(--muted) !important;
+}
+
+.risk-level {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.risk-track {
+    background: #263B4A;
+    height: 9px;
+    border-radius: 20px;
+    margin: 22px auto 12px;
+    max-width: 450px;
+    overflow: hidden;
+}
+
+.risk-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.risk-note {
+    color: var(--muted) !important;
+    font-size: 11px;
+}
+
+/* Findings */
+
+.finding-item {
+    background: rgba(0, 230, 181, 0.045);
+    border-left: 3px solid var(--neon);
+    padding: 12px 15px;
+    border-radius: 5px 10px 10px 5px;
+    margin: 8px 0;
+    color: var(--white) !important;
+    font-size: 14px;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: #0B1D2D;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p {
+    color: var(--white) !important;
+}
+
+/* First aid */
 
 .first-aid-banner {
-    background:
-        linear-gradient(
-            120deg,
-            rgba(255, 69, 104, 0.12),
-            rgba(139, 92, 246, 0.12)
-        );
-
+    background: linear-gradient(
+        120deg,
+        rgba(255, 69, 104, 0.12),
+        rgba(139, 92, 246, 0.12)
+    );
     border: 1px solid rgba(255, 69, 104, 0.4);
-
     padding: 25px;
     border-radius: 18px;
-
     margin: 20px 0;
 }
 
@@ -411,59 +413,43 @@ label {
     margin-top: 8px;
 }
 
-/* Recovery action steps */
-
 .action-step {
     display: flex;
     align-items: flex-start;
     gap: 15px;
-
     background: #0C2030;
-
     border: 1px solid var(--border);
     border-radius: 12px;
-
     padding: 15px;
     margin: 10px 0;
-
     color: var(--white) !important;
     line-height: 1.6;
 }
 
 .step-number {
     background: rgba(0, 230, 181, 0.15);
-
     border: 1px solid var(--neon);
-
     color: var(--neon) !important;
-
     min-width: 28px;
     height: 28px;
-
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-weight: 800;
 }
 
-/* About section */
+/* About */
 
 .about-card {
-    background:
-        linear-gradient(
-            145deg,
-            #102638,
-            #0A1928
-        );
-
+    background: linear-gradient(
+        145deg,
+        #102638,
+        #0A1928
+    );
     border: 1px solid var(--border);
     border-radius: 18px;
-
     padding: 25px;
-
     color: var(--white) !important;
     line-height: 1.9;
 }
@@ -478,40 +464,18 @@ label {
     color: var(--muted) !important;
 }
 
-/* Expanders */
+/* Alerts */
 
-[data-testid="stExpander"] {
-    background: #0B1D2D;
-    border: 1px solid var(--border);
+[data-testid="stAlert"] {
     border-radius: 12px;
-}
-
-[data-testid="stExpander"] summary,
-[data-testid="stExpander"] summary p {
-    color: var(--white) !important;
-}
-
-/* AI result */
-
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li {
-    color: var(--white);
-    line-height: 1.75;
-}
-
-[data-testid="stMarkdownContainer"] h2,
-[data-testid="stMarkdownContainer"] h3 {
-    color: var(--neon) !important;
 }
 
 /* Footer */
 
 .footer {
     text-align: center;
-
     padding: 25px 10px;
     margin-top: 45px;
-
     border-top: 1px solid var(--border);
 }
 
@@ -527,9 +491,20 @@ label {
     margin-top: 5px;
 }
 
-/* =====================================================
-   RESPONSIVE DESIGN
-   ===================================================== */
+/* AI generated markdown */
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: var(--white);
+    line-height: 1.75;
+}
+
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    color: var(--neon) !important;
+}
+
+/* Responsive layout */
 
 @media screen and (max-width: 768px) {
 
@@ -538,12 +513,12 @@ label {
     }
 
     .hero {
-        padding: 20px 12px 28px;
+        padding: 25px 12px;
         border-radius: 17px;
     }
 
-    [data-testid="stImage"] img {
-        max-height: 170px;
+    .shield-logo {
+        font-size: 48px;
     }
 
     .brand-name {
@@ -557,6 +532,10 @@ label {
     .feature-card {
         min-height: 125px;
         padding: 15px;
+    }
+
+    .risk-number {
+        font-size: 52px;
     }
 
     .first-aid-title {
@@ -588,6 +567,10 @@ label {
 
     .feature-description {
         font-size: 11px;
+    }
+
+    .risk-card {
+        padding: 18px 10px;
     }
 
     .action-step {
