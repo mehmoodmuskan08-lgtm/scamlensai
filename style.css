@@ -1,8 +1,3 @@
-
-/* =====================================================
-   SCAMLENS AI - PROFESSIONAL CYBERSECURITY THEME
-   ===================================================== */
-
 :root {
     --bg: #050D18;
     --panel: #0B1B2B;
@@ -31,19 +26,14 @@
             transparent 32%
         ),
         var(--bg);
-
     color: var(--white);
 }
-
-/* Main content */
 
 .block-container {
     max-width: 1200px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
-
-/* Global text */
 
 html, body, [class*="css"] {
     color: var(--white);
@@ -65,7 +55,6 @@ h1, h2, h3, h4 {
     padding: 35px 15px 40px;
     margin-bottom: 25px;
     border-radius: 25px;
-
     background:
         linear-gradient(
             135deg,
@@ -73,30 +62,16 @@ h1, h2, h3, h4 {
             rgba(139, 92, 246, 0.14),
             rgba(0, 191, 255, 0.07)
         );
-
     border: 1px solid rgba(0, 230, 181, 0.25);
     box-shadow: 0 10px 45px rgba(0, 0, 0, 0.25);
 }
-
-/* Custom shield logo */
 
 .shield-logo {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
-
-.custom-shield {
-    width: 75px;
-    height: 85px;
-    display: block;
-    filter: drop-shadow(
-        0 0 15px rgba(0, 230, 181, 0.55)
-    );
-}
-
-/* Brand name */
 
 .brand-name {
     font-size: clamp(32px, 5vw, 48px);
@@ -150,17 +125,11 @@ h1, h2, h3, h4 {
 .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     font-size: 23px;
     font-weight: 900;
     padding: 15px 5px 25px;
     color: var(--neon) !important;
-}
-
-.sidebar-brand .custom-shield {
-    width: 36px;
-    height: 42px;
-    flex-shrink: 0;
 }
 
 .sidebar-brand span {
@@ -186,7 +155,6 @@ h1, h2, h3, h4 {
         #102638,
         #0A1A29
     );
-
     border: 1px solid var(--border);
     border-radius: 17px;
     padding: 20px;
@@ -296,55 +264,6 @@ label {
     border-color: var(--neon);
 }
 
-/* =====================================================
-   WHITE BOX TEXT VISIBILITY FIX
-   Protection Status, selectboxes and alerts
-   ===================================================== */
-
-/* Selectbox selected value */
-
-[data-testid="stSelectbox"] [data-baseweb="select"] input {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-}
-
-[data-testid="stSelectbox"] [data-baseweb="select"] span {
-    color: #000000 !important;
-}
-
-/* Selectbox dropdown options */
-
-[data-baseweb="popover"] [role="option"],
-[data-baseweb="popover"] [role="option"] * {
-    color: #000000 !important;
-}
-
-/* Selectbox dropdown text */
-
-[data-baseweb="menu"] *,
-[data-baseweb="list"] [role="option"] {
-    color: #000000 !important;
-}
-
-/* White alert boxes - Protection Status and other notices */
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
-    color: #000000 !important;
-}
-
-/* Alert icons remain visible */
-
-[data-testid="stAlert"] svg {
-    color: inherit;
-}
-
 /* Buttons */
 
 .stButton > button,
@@ -355,7 +274,6 @@ label {
         #00BFFF,
         #7357F6
     ) !important;
-
     color: #03121E !important;
     border: none !important;
     border-radius: 12px !important;
@@ -478,13 +396,10 @@ label {
     color: var(--muted) !important;
 }
 
-.about-logo {
-    margin-bottom: 12px;
-}
+/* Alerts */
 
-.about-logo .custom-shield {
-    width: 65px;
-    height: 75px;
+[data-testid="stAlert"] {
+    border-radius: 12px;
 }
 
 /* Footer */
@@ -494,17 +409,6 @@ label {
     padding: 25px 10px;
     margin-top: 45px;
     border-top: 1px solid var(--border);
-}
-
-.footer-logo {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 10px;
-}
-
-.footer-logo .custom-shield {
-    width: 40px;
-    height: 48px;
 }
 
 .footer span {
@@ -535,7 +439,6 @@ label {
 /* Responsive layout */
 
 @media screen and (max-width: 768px) {
-
     .block-container {
         padding: 1rem 1rem 2rem;
     }
@@ -545,9 +448,8 @@ label {
         border-radius: 17px;
     }
 
-    .custom-shield {
-        width: 58px;
-        height: 68px;
+    .shield-logo {
+        font-size: 48px;
     }
 
     .brand-name {
@@ -573,7 +475,6 @@ label {
 }
 
 @media screen and (max-width: 480px) {
-
     .brand-name {
         font-size: 29px;
     }
@@ -599,4 +500,77 @@ label {
         gap: 10px;
         font-size: 13px;
     }
+}
+
+/* =====================================================
+   BLACK TEXT IN WHITE INPUT AND STATUS BOXES
+   ===================================================== */
+
+/* Selectbox selected value */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] input,
+[data-testid="stSelectbox"] [data-baseweb="select"] span,
+[data-testid="stSelectbox"] [data-baseweb="select"] div {
+    color: #000000 !important;
+}
+
+/* Dropdown menu and options */
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-baseweb="popover"] [role="option"],
+[role="option"] {
+    color: #000000 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Hovered and selected dropdown options */
+[data-baseweb="popover"] [role="option"]:hover,
+[data-baseweb="popover"] [role="option"][aria-selected="true"],
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+    color: #000000 !important;
+    background-color: #E5F5F2 !important;
+}
+
+/* White status and alert boxes */
+[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] label {
+    color: #000000 !important;
+}
+
+/* Sidebar Protection Status */
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlert"] p,
+[data-testid="stSidebar"] [data-testid="stAlert"] span,
+[data-testid="stSidebar"] [data-testid="stAlert"] div {
+    color: #000000 !important;
+}
+
+/* Selected text remains black after choosing */
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-baseweb="select"] [aria-selected="true"] {
+    color: #000000 !important;
+}
+
+/* Multiselect tags, if used */
+[data-baseweb="tag"] {
+    background-color: #E5F5F2 !important;
+}
+
+[data-baseweb="tag"] span {
+    color: #000000 !important;
 }
