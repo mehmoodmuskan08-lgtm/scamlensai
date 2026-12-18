@@ -396,154 +396,6 @@ label {
     border-radius: 12px;
 }
 
-/* Footer */
-
-.footer {
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 45px;
-    border-top: 1px solid var(--border);
-}
-
-.footer span {
-    color: var(--neon) !important;
-    font-size: 19px;
-    font-weight: 900;
-}
-
-.footer p {
-    color: var(--muted) !important;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-/* AI generated markdown */
-
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li {
-    color: var(--white);
-    line-height: 1.75;
-}
-
-[data-testid="stMarkdownContainer"] h2,
-[data-testid="stMarkdownContainer"] h3 {
-    color: var(--neon) !important;
-}
-
-/* =====================================================
-   DROPDOWN FIX - BLACK TEXT ON WHITE BACKGROUND
-   ===================================================== */
-
-/* Selectbox outer area */
-
-[data-testid="stSelectbox"] [data-baseweb="select"] {
-    background-color: #FFFFFF !important;
-    border-color: #B8C5CC !important;
-    color: #000000 !important;
-}
-
-/* Selected value */
-
-[data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
-[data-testid="stSelectbox"] [data-baseweb="select"] [class*="value"] {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
-}
-
-/* Selected value and all nested text */
-
-[data-testid="stSelectbox"] [data-baseweb="select"] div,
-[data-testid="stSelectbox"] [data-baseweb="select"] span {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
-}
-
-/* Dropdown popup */
-
-body div[data-baseweb="popover"],
-body div[data-baseweb="popover"] > div {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-}
-
-/* Dropdown list */
-
-body div[data-baseweb="popover"] [role="listbox"],
-body div[role="listbox"] {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-}
-
-/* Every dropdown option */
-
-body div[data-baseweb="popover"] [role="option"],
-body div[role="listbox"] [role="option"] {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
-    font-weight: 600 !important;
-}
-
-/* Text inside every option */
-
-body div[data-baseweb="popover"] [role="option"] *,
-body div[role="listbox"] [role="option"] * {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
-}
-
-/* Hover effect */
-
-body div[data-baseweb="popover"] [role="option"]:hover,
-body div[role="listbox"] [role="option"]:hover {
-    background-color: #D9F2EC !important;
-    color: #000000 !important;
-}
-
-/* Selected option */
-
-body div[data-baseweb="popover"] [role="option"][aria-selected="true"],
-body div[role="listbox"] [role="option"][aria-selected="true"] {
-    background-color: #D9F2EC !important;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-}
-
-/* Selected option nested text */
-
-body div[data-baseweb="popover"] [role="option"][aria-selected="true"] *,
-body div[role="listbox"] [role="option"][aria-selected="true"] * {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-}
-
-/* Dropdown focus */
-
-body div[data-baseweb="popover"] [role="option"]:focus,
-body div[role="listbox"] [role="option"]:focus {
-    background-color: #D9F2EC !important;
-    color: #000000 !important;
-}
-
-/* Dropdown arrow */
-
-[data-testid="stSelectbox"] [data-baseweb="select"] svg {
-    fill: #000000 !important;
-    color: #000000 !important;
-}
-
-/* =====================================================
-   ALERT BOX TEXT
-   ===================================================== */
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
 [data-testid="stAlert"] p,
 [data-testid="stAlert"] span,
 [data-testid="stAlert"] div,
@@ -572,9 +424,20 @@ body div[role="listbox"] [role="option"]:focus {
     -webkit-text-fill-color: #000000 !important;
 }
 
-/* =====================================================
-   RESPONSIVE LAYOUT
-   ===================================================== */
+/* AI generated markdown */
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: var(--white);
+    line-height: 1.75;
+}
+
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    color: var(--neon) !important;
+}
+
+/* Responsive layout */
 
 @media screen and (max-width: 768px) {
     .block-container {
