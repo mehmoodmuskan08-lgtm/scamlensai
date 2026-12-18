@@ -31,87 +31,84 @@ def load_css():
             css = file.read()
 
         dropdown_fix = """
-        /* =========================================
-           SCAMLENS AI DROPDOWN VISIBILITY FIX
-           ========================================= */
+        /* ==========================================
+           SCAMLENS AI - STREAMLIT SELECTBOX FIX
+           ========================================== */
 
-        /* Selectbox selected value */
-        [data-testid="stSelectbox"] [data-baseweb="select"] {
-            background-color: #FFFFFF !important;
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+        /* Selectbox control */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+            background: #FFFFFF !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
+            opacity: 1 !important;
+            color-scheme: light !important;
         }
 
-        [data-testid="stSelectbox"] [data-baseweb="select"] * {
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+        /* All elements inside the selectbox control */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] * {
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             opacity: 1 !important;
         }
 
-        /* Selectbox placeholder */
-        [data-testid="stSelectbox"] [data-baseweb="select"] input {
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+        /* Selected value */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"]
+        [class*="singleValue"] {
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Selectbox input */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
+            caret-color: #111111 !important;
+            opacity: 1 !important;
+        }
+
+        /* Placeholder and input text */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
+            color: #555555 !important;
+            -webkit-text-fill-color: #555555 !important;
+            opacity: 1 !important;
+        }
+
+        /* Dropdown arrow */
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] svg {
+            color: #111111 !important;
+            fill: #111111 !important;
         }
 
         /* Dropdown popup */
-        [data-baseweb="popover"],
-        [data-baseweb="popover"] > div,
-        [data-baseweb="popover"] ul,
-        [data-baseweb="menu"],
-        [role="listbox"] {
+        div[data-baseweb="popover"],
+        div[data-baseweb="popover"] > div,
+        div[data-baseweb="popover"] [role="listbox"] {
             background-color: #FFFFFF !important;
-            color: #000000 !important;
+            color: #111111 !important;
         }
 
         /* Dropdown options */
-        [data-baseweb="popover"] [role="option"],
-        [data-baseweb="menu"] [role="option"],
-        [role="listbox"] [role="option"] {
+        div[data-baseweb="popover"] [role="option"] {
             background-color: #FFFFFF !important;
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             opacity: 1 !important;
-            font-weight: 600 !important;
         }
 
         /* Text inside dropdown options */
-        [data-baseweb="popover"] [role="option"] *,
-        [data-baseweb="menu"] [role="option"] *,
-        [role="listbox"] [role="option"] * {
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+        div[data-baseweb="popover"] [role="option"] * {
+            color: #111111 !important;
+            -webkit-text-fill-color: #111111 !important;
             opacity: 1 !important;
         }
 
-        /* Hovered options */
-        [data-baseweb="popover"] [role="option"]:hover,
-        [data-baseweb="menu"] [role="option"]:hover,
-        [role="listbox"] [role="option"]:hover {
+        /* Hover and selected options */
+        div[data-baseweb="popover"] [role="option"]:hover,
+        div[data-baseweb="popover"] [role="option"][aria-selected="true"] {
             background-color: #D9F2EC !important;
-            color: #000000 !important;
-        }
-
-        /* Selected options */
-        [data-baseweb="popover"] [aria-selected="true"],
-        [data-baseweb="menu"] [aria-selected="true"],
-        [role="listbox"] [aria-selected="true"] {
-            background-color: #D9F2EC !important;
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
-        }
-
-        [data-baseweb="popover"] [aria-selected="true"] *,
-        [data-baseweb="menu"] [aria-selected="true"] * {
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
-        }
-
-        /* Dropdown option focus */
-        [data-baseweb="popover"] [role="option"]:focus,
-        [data-baseweb="menu"] [role="option"]:focus {
-            background-color: #D9F2EC !important;
-            color: #000000 !important;
+            color: #111111 !important;
         }
         """
 
@@ -121,8 +118,8 @@ def load_css():
         )
 
     except FileNotFoundError:
-        st.warning(
-            "style.css was not found. Please add it to your project."
+        st.error(
+            "style.css was not found. Make sure it is in the same folder as app.py."
         )
 
 
