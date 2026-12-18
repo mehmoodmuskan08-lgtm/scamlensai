@@ -221,12 +221,6 @@ textarea, input {
     color: var(--white) !important;
 }
 
-[data-baseweb="select"] > div {
-    background-color: #102638 !important;
-    border-color: var(--border) !important;
-    color: var(--white) !important;
-}
-
 [data-testid="stTextArea"] textarea {
     background-color: #091B2A !important;
     border: 1px solid var(--border) !important;
@@ -436,7 +430,139 @@ label {
     color: var(--neon) !important;
 }
 
-/* Responsive layout */
+/* =====================================================
+   SELECTBOX AND DROPDOWN TEXT VISIBILITY FIX
+   ===================================================== */
+
+/* White selectbox background */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+/* Selected value text */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stSelectbox"] [data-baseweb="select"] span,
+[data-testid="stSelectbox"] [data-baseweb="select"] input,
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="value"] {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Placeholder text */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] [class*="placeholder"] {
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown menu background */
+
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #FFFFFF !important;
+}
+
+/* All dropdown options */
+
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="menu"] [role="option"],
+[role="listbox"] [role="option"] {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Text inside dropdown options */
+
+[data-baseweb="popover"] [role="option"] *,
+[data-baseweb="menu"] [role="option"] *,
+[role="listbox"] [role="option"] * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Hovered option */
+
+[data-baseweb="popover"] [role="option"]:hover,
+[data-baseweb="menu"] [role="option"]:hover,
+[role="listbox"] [role="option"]:hover {
+    background-color: #E5F5F2 !important;
+    color: #000000 !important;
+}
+
+/* Selected option */
+
+[data-baseweb="popover"] [role="option"][aria-selected="true"],
+[data-baseweb="menu"] [role="option"][aria-selected="true"],
+[role="listbox"] [role="option"][aria-selected="true"] {
+    background-color: #D9F2EC !important;
+    color: #000000 !important;
+}
+
+/* Selected option text */
+
+[data-baseweb="popover"] [role="option"][aria-selected="true"] *,
+[data-baseweb="menu"] [role="option"][aria-selected="true"] * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Dropdown option focus */
+
+[data-baseweb="popover"] [role="option"]:focus,
+[data-baseweb="menu"] [role="option"]:focus {
+    color: #000000 !important;
+    background-color: #E5F5F2 !important;
+}
+
+/* Protection Status and white alert boxes */
+
+[data-testid="stAlert"] {
+    background-color: #FFFFFF !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] label {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Sidebar Protection Status */
+
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlert"] p,
+[data-testid="stSidebar"] [data-testid="stAlert"] span,
+[data-testid="stSidebar"] [data-testid="stAlert"] div {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* Multiselect tags */
+
+[data-baseweb="tag"] {
+    background-color: #E5F5F2 !important;
+}
+
+[data-baseweb="tag"] span {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   ===================================================== */
 
 @media screen and (max-width: 768px) {
     .block-container {
@@ -500,110 +626,4 @@ label {
         gap: 10px;
         font-size: 13px;
     }
-}
-
-/* =====================================================
-   BLACK TEXT IN WHITE INPUT AND STATUS BOXES
-   ===================================================== */
-
-/* Selectbox selected value */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-}
-
-[data-testid="stSelectbox"] [data-baseweb="select"] input,
-[data-testid="stSelectbox"] [data-baseweb="select"] span,
-[data-testid="stSelectbox"] [data-baseweb="select"] div {
-    color: #000000 !important;
-}
-
-/* Dropdown menu and options */
-[data-baseweb="popover"] [role="listbox"],
-[data-baseweb="menu"],
-[role="listbox"] {
-    background-color: #FFFFFF !important;
-}
-
-[data-baseweb="popover"] [role="option"],
-[role="option"] {
-    color: #000000 !important;
-    background-color: #FFFFFF !important;
-}
-
-/* Hovered and selected dropdown options */
-[data-baseweb="popover"] [role="option"]:hover,
-[data-baseweb="popover"] [role="option"][aria-selected="true"],
-[role="option"]:hover,
-[role="option"][aria-selected="true"] {
-    color: #000000 !important;
-    background-color: #E5F5F2 !important;
-}
-
-/* White status and alert boxes */
-[data-testid="stAlert"] {
-    background-color: #FFFFFF !important;
-}
-
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] span,
-[data-testid="stAlert"] div,
-[data-testid="stAlert"] label {
-    color: #000000 !important;
-}
-
-/* Sidebar Protection Status */
-[data-testid="stSidebar"] [data-testid="stAlert"],
-[data-testid="stSidebar"] [data-testid="stAlert"] p,
-[data-testid="stSidebar"] [data-testid="stAlert"] span,
-[data-testid="stSidebar"] [data-testid="stAlert"] div {
-    color: #000000 !important;
-}
-
-/* Selected text remains black after choosing */
-[data-testid="stSelectbox"] [data-baseweb="select"] *,
-[data-baseweb="select"] [aria-selected="true"] {
-    color: #000000 !important;
-}
-
-/* Multiselect tags, if used */
-[data-baseweb="tag"] {
-    background-color: #E5F5F2 !important;
-}
-
-[data-baseweb="tag"] span {
-    color: #000000 !important;
-}
-/* FIX: Make selected dropdown text clearly visible */
-.stSelectbox [data-baseweb="select"] {
-    background-color: #ffffff !important;
-    color: #111111 !important;
-}
-
-.stSelectbox [data-baseweb="select"] * {
-    color: #111111 !important;
-}
-
-/* Dropdown options */
-div[data-baseweb="popover"] [role="listbox"] {
-    background-color: #ffffff !important;
-}
-
-div[data-baseweb="popover"] [role="option"] {
-    background-color: #ffffff !important;
-    color: #111111 !important;
-}
-
-div[data-baseweb="popover"] [role="option"] * {
-    color: #111111 !important;
-}
-
-/* Selected and highlighted dropdown option */
-div[data-baseweb="popover"] [aria-selected="true"] {
-    background-color: #e6edf5 !important;
-    color: #111111 !important;
-}
-
-div[data-baseweb="popover"] [aria-selected="true"] * {
-    color: #111111 !important;
 }
