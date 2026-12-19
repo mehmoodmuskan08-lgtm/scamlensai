@@ -37,9 +37,6 @@
     padding-bottom: 3rem;
 }
 
-/* Avoid global span/div color inheritance.
-   It can interfere with Streamlit widget text. */
-
 html,
 body {
     color: var(--white);
@@ -75,6 +72,23 @@ h1, h2, h3, h4 {
     justify-content: center;
     align-items: center;
     margin-bottom: 8px;
+}
+
+/* Neon gradient shield sizing and glow */
+.shield-logo svg {
+    width: 78px;
+    height: auto;
+    filter:
+        drop-shadow(0 0 5px rgba(0, 230, 181, 0.65))
+        drop-shadow(0 0 12px rgba(0, 191, 255, 0.45));
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.shield-logo svg:hover {
+    filter:
+        drop-shadow(0 0 7px rgba(0, 230, 181, 0.85))
+        drop-shadow(0 0 17px rgba(0, 191, 255, 0.65));
+    transform: scale(1.05);
 }
 
 .brand-name {
@@ -544,8 +558,8 @@ label {
         border-radius: 17px;
     }
 
-    .shield-logo {
-        font-size: 48px;
+    .shield-logo svg {
+        width: 72px;
     }
 
     .brand-name {
