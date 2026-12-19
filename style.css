@@ -248,13 +248,9 @@ h1, h2, h3, h4 {
    SELECTBOX - SELECTED VALUE TEXT COLOR FIX
 ============================================================ */
 
-/* White background for the closed selectbox */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
 }
-
-/* Selected value text: BLACK */
 
 [data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"],
 [data-testid="stSelectbox"] [data-baseweb="select"] [class*="SingleValue"],
@@ -264,8 +260,6 @@ h1, h2, h3, h4 {
     opacity: 1 !important;
 }
 
-/* Apply black text to nested selected-value elements */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] [class*="singleValue"] *,
 [data-testid="stSelectbox"] [data-baseweb="select"] [class*="SingleValue"] * {
     color: #000000 !important;
@@ -273,14 +267,10 @@ h1, h2, h3, h4 {
     opacity: 1 !important;
 }
 
-/* Fallback for BaseWeb's select control */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] > div > div {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
 }
-
-/* Input text inside selectbox */
 
 [data-testid="stSelectbox"] [data-baseweb="select"] input {
     color: #000000 !important;
@@ -288,28 +278,20 @@ h1, h2, h3, h4 {
     caret-color: #000000 !important;
 }
 
-/* Placeholder text */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] [class*="placeholder"] {
     color: #555555 !important;
     -webkit-text-fill-color: #555555 !important;
     opacity: 1 !important;
 }
 
-/* Dropdown arrow */
-
 [data-testid="stSelectbox"] [data-baseweb="select"] svg {
     fill: #000000 !important;
     color: #000000 !important;
 }
 
-/* Dropdown menu background */
-
 [data-baseweb="popover"] [role="listbox"] {
     background-color: #FFFFFF !important;
 }
-
-/* Dropdown options text */
 
 [data-baseweb="popover"] [role="option"],
 [data-baseweb="popover"] [role="option"] *,
@@ -320,13 +302,9 @@ h1, h2, h3, h4 {
     opacity: 1 !important;
 }
 
-/* Hovered dropdown option */
-
 [data-baseweb="popover"] [role="option"]:hover {
     background-color: #E5F5F2 !important;
 }
-
-/* Selected dropdown option */
 
 [data-baseweb="popover"] [aria-selected="true"],
 [data-baseweb="popover"] [aria-selected="true"] * {
@@ -516,8 +494,6 @@ label {
     -webkit-text-fill-color: #000000 !important;
 }
 
-/* Sidebar Protection Status */
-
 [data-testid="stSidebar"] [data-testid="stAlert"] p,
 [data-testid="stSidebar"] [data-testid="stAlert"] span,
 [data-testid="stSidebar"] [data-testid="stAlert"] div {
@@ -621,4 +597,28 @@ label {
         gap: 10px;
         font-size: 13px;
     }
+}
+
+/* ============================================================
+   FOOTER - CENTER ALIGNMENT FIX
+============================================================ */
+
+.footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.footer p,
+.footer span,
+.footer div {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
 }
