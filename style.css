@@ -75,7 +75,17 @@ h1, h2, h3, h4 {
     justify-content: center;
     align-items: center;
     margin-bottom: 8px;
-    font-size: 85px;
+}
+
+.shield-logo svg {
+    width: 75px !important;
+    height: 75px !important;
+}
+
+.shield-logo img {
+    width: 75px !important;
+    height: 75px !important;
+    object-fit: contain;
 }
 
 .brand-name {
