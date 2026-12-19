@@ -131,32 +131,18 @@ load_css()
 
 def shield_logo(size=60):
     return f"""
-    <svg width="{size}" height="{int(size * 1.1)}"
+    <svg width="{size}" height="{size}"
          viewBox="0 0 100 110"
          xmlns="http://www.w3.org/2000/svg"
-         style="vertical-align:middle; display:inline-block; overflow:visible;">
-
+         style="vertical-align:middle; display:inline-block;">
         <defs>
             <linearGradient id="shieldGradient"
                             x1="0%" y1="0%"
                             x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#00E6B5"/>
-                <stop offset="50%" stop-color="#00BFFF"/>
-                <stop offset="100%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#00BFFF"/>
             </linearGradient>
-
-            <filter id="shieldGlow"
-                    x="-50%" y="-50%"
-                    width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3"
-                                result="blur"/>
-                <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-            </filter>
         </defs>
-
         <path d="M50 5 L90 20 V48
                  C90 75 73 94 50 105
                  C27 94 10 75 10 48
@@ -164,9 +150,7 @@ def shield_logo(size=60):
               fill="#0B1B2B"
               stroke="url(#shieldGradient)"
               stroke-width="5"
-              stroke-linejoin="round"
-              filter="url(#shieldGlow)"/>
-
+              stroke-linejoin="round"/>
         <path d="M32 54 L44 66 L69 39"
               fill="none"
               stroke="#00E6B5"
@@ -560,7 +544,7 @@ def show_header():
     st.markdown(
         f"""
         <div class="hero">
-            <div class="shield-logo">{shield_logo(75)}</div>
+            <div class="shield-logo">{shield_logo(65)}</div>
             <div class="brand-name">ScamLens <span>AI</span></div>
             <div class="tagline">
                 Smart Protection Against Digital Scams
