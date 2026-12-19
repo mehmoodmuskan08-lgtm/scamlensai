@@ -78,13 +78,13 @@ h1, h2, h3, h4 {
 }
 
 .shield-logo svg {
-    width: 95px !important;
-    height: 95px !important;
+    width: 105px !important;
+    height: 105px !important;
 }
 
 .shield-logo img {
-    width: 95px !important;
-    height: 95px !important;
+    width: 105px !important;
+    height: 105px !important;
     object-fit: contain;
 }
 
